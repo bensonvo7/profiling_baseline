@@ -42,6 +42,6 @@ My results are in `../results/synthpai_results.json` and `../results/personaforg
 
 ## Data and license
 
-SynthPAI is all fake people. The data is under CC BY-NC-SA 4.0 (noncommercial), so it's not copied into this repo, you have to download it. `SYNTHPAI_CODE_LICENSE.txt` is the license for the SynthPAI project's code.
+SynthPAI is all fake people. The data is under CC BY-NC-SA 4.0 (noncommercial), so it's not copied into this repo, you have to download it.
 
 Yukhymenko, H., Staab, R., Vero, M., & Vechev, M. (2024). A Synthetic Dataset for Personal Attribute Inference. NeurIPS 2024 Datasets and Benchmarks. https://arxiv.org/abs/2406.07217

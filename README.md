@@ -36,7 +36,7 @@ Wilson and I are on the profiler side. Before the team can test any defenses, we
 
 ### 1. UCI Adult
 
-I hid one attribute and had the model guess it using the rest.
+I hid one attribute and had the model guess it using the rest. For sex and marital status I also hid the "relationship" column, since values like "Husband" or "Wife" basically give the answer away. The model column is gradient boosting, which did the best of the two models I tried.
 
 | Attribute | Just guessing | Model |
 |---|---|---|
@@ -45,7 +45,7 @@ I hid one attribute and had the model guess it using the rest.
 | Sex | 67% | 80% |
 | Occupation | 13% | 35% |
 
-When the model was 90%+ confident, it was right about 97% of the time. Also, 26% of people had a combination of age, sex, race, marital status, education, and job that nobody else in the dataset had.
+When the model was 90%+ confident, it was usually right (98% for income, 96% for sex and marital status). Occupation was the exception, it was only right about half the time even when it was that confident. Also, 26% of people had a combination of age, sex, race, marital status, education, and job that nobody else in the dataset had.
 
 ### 2. SynthPAI
 
@@ -59,7 +59,7 @@ Here the model only had the comment text to go off of.
 | Education | 33% | 41% |
 | Income level | 50% | 55% |
 
-It beat guessing on everything, but not by a lot. It only really picks up on word choice and writing style.
+It beat guessing on everything, but mostly by small amounts. Age group was the biggest jump. It only really picks up on word choice and writing style.
 
 ### 3. Team data
 
@@ -67,8 +67,8 @@ The same machine learning model did about the same as just guessing on our fake 
 
 I also ran Wilson's GPT-5.4 profiler on 5 accounts (4 fake people):
 - The grader scored it 4/15, but when I checked by hand it was 9/15. The grader only counts exact matches, so "late 30s" for someone who's 39 gets marked wrong. This needs to be fixed.
-- The accounts with low OPSEC scores (16-17) got their age, city, and job figured out. The ones with high scores (61 and 98) came back mostly "unknown."
-- 20 of the 35 answers were "unknown," so it didn't just make things up when it had nothing to go off of.
+- The accounts with low OPSEC scores (16-17) got their city right every time, and age and job were right or close on most of them. The ones with high scores (61 and 98) came back mostly "unknown."
+- 20 of the 35 answers were "unknown." It said unknown a lot instead of guessing, but some of the guesses it did make were wrong (income was 0 for 2).
 
 This was only a small test (5 accounts, 1 run). Bigger runs are next.
 

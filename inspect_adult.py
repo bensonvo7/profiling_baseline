@@ -1,6 +1,6 @@
 """Goes through the UCI Adult dataset and runs a quick baseline test
 (hide one attribute, try to guess it from the rest).
-Usage: python3 -I inspect_adult.py <data_dir> <out_dir>
+Usage: python3 inspect_adult.py <data_dir> <out_dir>
 """
 import sys, json, os
 import numpy as np
