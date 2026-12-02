@@ -1,60 +1,57 @@
 # Profiling Baseline
 
-My part of our CYSE 492/493 senior design project at George Mason (Group 32, sponsored by NALEJ): **Degrading AI-Assisted Intelligence Target Package Accuracy.**
+My part of our CYSE 492/493 senior design project at George Mason (Group 32, sponsored by NALEJ): Degrading AI-Assisted Intelligence Target Package Accuracy.
 
-If you haven't seen the project before, start here. I tried to explain everything in plain words.
+## What the project is about
 
-## The problem (short version)
+AI can read a bunch of someone's social media posts and guess personal things about them, like their age, city, job, relationship status, or income. Put together, that's basically a profile of the person (a "target package"). Our project is looking at what makes those AI profiles less accurate, like posting less, hiding location info, or posting misleading stuff, and measuring how much each one actually helps.
 
-People post about their lives online all the time: where they ate, what they do for work, who they hang out with. One post on its own doesn't say much. But AI can now read hundreds of posts and put together a **profile** of a person: how old they are, where they live, what they do, if they're married, roughly how much they make. A profile like that is what's called a **target package**, and it used to take a trained analyst days to build. Now an AI can do it in seconds, for almost nothing.
+## My part
 
-Our project asks: **what actually makes those AI profiles less accurate?** If someone posts less, hides their location, or posts misleading stuff, does the AI get it wrong more often? We want to measure that with real numbers instead of guessing.
+Wilson and I are on the profiler side. Before the team can test any defenses, we need to know how accurate the profiler is with no defenses at all. That's the baseline. Later, when defenses are added, we compare against it to see how much accuracy drops.
 
-## Why I built a "baseline"
+## Terms
 
-You can't tell if a defense works unless you know how good the profiler is **before** the defense. That "before" number is the baseline. My job (shared with Wilson) is the profiler side: build a way to measure how well an AI can guess personal details, so the team can later turn on defenses and see how much the accuracy drops.
-
-## Words you'll see
-
-| Word | What it means here |
+| Term | Meaning |
 |---|---|
-| Profiler | The program (or AI) that reads posts and guesses things about a person |
-| Attribute | One thing being guessed: age, sex, city, job, education, income, relationship status |
-| Baseline | How well the profiler does with no defenses. The "before" number |
-| Just guessing | Always picking the most common answer (e.g., always guessing "male" if most people are male). If a profiler can't beat this, it isn't really learning anything |
-| Synthetic | Fake people made up by a computer. No real person's info is used |
-| Answer key | The real details of each fake person. The profiler **never** sees this, only the grader does |
-| OPSEC score | 0-100, how careful a fake person is about what they post. Higher = harder to profile |
-| Defense | Something that changes what's posted to protect privacy (e.g., removing location and timestamps) |
-| Accuracy / F1 | Accuracy = % of guesses that were right. F1 = a fairer score when some answers are way more common than others |
+| Profiler | The program or AI that reads posts and guesses things about a person |
+| Attribute | One thing being guessed (age, sex, city, job, education, income, relationship status) |
+| Baseline | How well the profiler does with no defenses |
+| Just guessing | Always picking the most common answer. If a profiler can't beat this, it isn't really learning anything |
+| Synthetic | Fake people made by a computer, no real people |
+| Answer key | The real details of each fake person. Only the grader uses it, the profiler never sees it |
+| OPSEC score | 0-100, how careful a fake person is about what they post. Higher means harder to profile |
+| Defense | A change to what's posted to protect privacy (ex: removing location and timestamps) |
+| Accuracy / F1 | Accuracy is the % of guesses that were right. F1 is a fairer score when some answers are a lot more common than others |
 
-## What I did
-
-I tested profiling on three different datasets, going from simple to closest-to-our-project.
+## What I tested
 
 | # | Data | What it is | How I profiled it |
 |---|---|---|---|
-| 1 | UCI Adult | Public 1994 U.S. Census records (48,842 people, no names) | Classic machine learning (no AI chatbot) |
-| 2 | SynthPAI | Public set of 7,823 fake Reddit comments from 300 fake people, made by researchers at ETH Zurich | Classic machine learning on the comment text |
-| 3 | Our team's fake Twitter accounts (CHIRP, from Sean's generator) | Fake people with posts and an OPSEC score | Classic ML, then Wilson's GPT-5.4 profiler |
+| 1 | UCI Adult | Public 1994 U.S. Census data, 48,842 people, no names | Machine learning (scikit-learn) |
+| 2 | SynthPAI | Public dataset of 7,823 fake Reddit comments from 300 fake people, made by ETH Zurich | Machine learning on the comment text |
+| 3 | Our team's fake Twitter accounts (CHIRP, from Sean's generator) | Fake people with posts and an OPSEC score | Machine learning, then Wilson's GPT-5.4 profiler |
 
-## What I found
+## Results
 
-**1. UCI Adult: if you know a few facts about someone, you can guess the rest pretty well.**
-I hid one attribute and had the model guess it from the others.
+### 1. UCI Adult
 
-| Guessing | Just guessing | My model |
+I hid one attribute and had the model guess it using the rest.
+
+| Attribute | Just guessing | Model |
 |---|---|---|
 | Income (over/under $50K) | 76% | 88% |
 | Marital status | 46% | 71% |
 | Sex | 67% | 80% |
 | Occupation | 13% | 35% |
 
-When the model said it was 90%+ sure, it was right about 97% of the time. Also, 26% of people were the only person in the whole dataset with their exact combo of age, sex, race, marital status, education, and job. So a handful of details can point to one person.
+When the model was 90%+ confident, it was right about 97% of the time. Also, 26% of people had a combination of age, sex, race, marital status, education, and job that nobody else in the dataset had.
 
-**2. SynthPAI: just from how someone writes, you can guess some things a bit better than chance.**
+### 2. SynthPAI
 
-| Guessing | Just guessing | My model |
+Here the model only had the comment text to go off of.
+
+| Attribute | Just guessing | Model |
 |---|---|---|
 | Age group | 35% | 54% |
 | Sex | 50% | 62% |
@@ -62,66 +59,63 @@ When the model said it was 90%+ sure, it was right about 97% of the time. Also, 
 | Education | 33% | 41% |
 | Income level | 50% | 55% |
 
-Better than guessing, but not great. Simple models only pick up on word choice and writing style.
+It beat guessing on everything, but not by a lot. It only really picks up on word choice and writing style.
 
-**3. Our team's fake accounts: simple ML failed, the AI did much better.**
-The same classic ML model scored about the same as just guessing on our data (e.g., age 40% guessing vs. 40% model). So simple ML isn't a real threat here. That's why the project uses an LLM profiler.
+### 3. Team data
 
-Then I ran Wilson's GPT-5.4 profiler on 5 fake accounts (4 people):
-- The automatic grader said **4 out of 15** guesses were right, but checking by hand it was **9 out of 15**. The grader only accepts exact matches, so "late 30s" for a 39-year-old counts as wrong. We need to fix that.
-- **The OPSEC score mattered a lot.** Careless accounts (OPSEC 16-17) got their city, job, and age figured out. The careful ones (OPSEC 61 and 98) came back almost all "unknown."
-- 20 of its 35 answers were "unknown," so it doesn't just make stuff up when there's no evidence.
+The same machine learning model did about the same as just guessing on our fake accounts (ex: age group was 40% for guessing and 40% for the model). That's part of why the project uses an LLM profiler instead.
 
-That last point is basically our whole project in one result: being careful online makes AI profiling way less accurate. Next we'll measure how much each defense helps.
+I also ran Wilson's GPT-5.4 profiler on 5 accounts (4 fake people):
+- The grader scored it 4/15, but when I checked by hand it was 9/15. The grader only counts exact matches, so "late 30s" for someone who's 39 gets marked wrong. This needs to be fixed.
+- The accounts with low OPSEC scores (16-17) got their age, city, and job figured out. The ones with high scores (61 and 98) came back mostly "unknown."
+- 20 of the 35 answers were "unknown," so it didn't just make things up when it had nothing to go off of.
 
-**Note:** test 3 was a small smoke test (5 accounts, 1 run). Bigger runs are next.
+This was only a small test (5 accounts, 1 run). Bigger runs are next.
 
-## What's in here
+## Files
 
 ```
-README.md                  <- you're here
-inspect_adult.py           <- test 1: UCI Adult checks + baseline
-data/                      <- UCI Adult data + where it came from (DATA_NOTE.md)
-synthpai/                  <- tests 2 and 3: text profiler, grader, run scripts
-results/                   <- saved scores from tests 1-3 (JSON)
-profiler_results/          <- test 3 GPT-5.4 results: AI guess vs. real answer, per account
+inspect_adult.py      test 1 (UCI Adult)
+data/                 UCI Adult data and DATA_NOTE.md
+synthpai/             tests 2 and 3 (profiler, grader, run scripts)
+results/              saved scores from tests 1-3
+profiler_results/     GPT-5.4 test, AI guess vs. real answer for each account
 ```
 
-## How to run it
-
-You need Python 3 and a couple of packages:
+## How to run
 
 ```bash
 pip install pandas scikit-learn numpy
 ```
 
-**Test 1 (UCI Adult), about 1-2 min:**
+Test 1 (UCI Adult, 1-2 min):
 ```bash
 python3 inspect_adult.py data/original results/
 ```
 
-**Test 2 (SynthPAI), about 1 min.** First download `synthpai.jsonl` from https://huggingface.co/datasets/RobinSta/SynthPAI (Files and versions tab) and put it in the `synthpai/` folder. Then:
+Test 2 (SynthPAI, about 1 min). Download `synthpai.jsonl` from https://huggingface.co/datasets/RobinSta/SynthPAI (Files and versions tab) and put it in `synthpai/`, then:
 ```bash
 cd synthpai
 python3 prepare_data.py synthpai.jsonl sp_data
 python3 run_baseline.py sp_data sp_results
 ```
 
-**Test 3 (team data, classic ML)** needs a run folder from Sean's persona-forge generator. See `synthpai/README.md`. The GPT-5.4 part uses Wilson's profiler code in the team repo.
+Test 3 needs a run folder from Sean's persona-forge generator (see `synthpai/README.md`). The GPT-5.4 profiler code is in the team repo.
 
-## Safety and ethics
+## Data and safety
 
-- This is a **defensive** project. The goal is to figure out what protects people, not to profile anyone.
-- Tests 2 and 3 use only made-up people. UCI Adult is anonymous census data (no names or IDs) used only as a benchmark and never mixed with the team's data.
-- The profiler never gets to see the answer key. It's kept in a separate file that only the grader opens.
+- Tests 2 and 3 only use fake people.
+- UCI Adult is anonymous census data (no names or IDs). It's only used as a benchmark and isn't mixed with the team's data.
+- The profiler never sees the answer key, it's in a separate file only the grader opens.
+- The project is defensive. The point is to figure out what protects people.
 
 ## Credits
 
-- Profiler and grading scripts in `synthpai/` and `inspect_adult.py`: me (Benson Vo)
+- `inspect_adult.py` and the scripts in `synthpai/`: Benson Vo
 - GPT-5.4 profiler: Wilson Milam (I set it up and ran the test in `profiler_results/`)
-- Fake account generator (persona-forge / CHIRP): Sean Minnick
+- persona-forge / CHIRP generator: Sean Minnick
 
 ## Sources
 
-- UCI Adult: Becker, B. & Kohavi, R. (1996). Adult [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20 (CC BY 4.0)
-- SynthPAI: Yukhymenko, H., Staab, R., Vero, M., & Vechev, M. (2024). A Synthetic Dataset for Personal Attribute Inference. NeurIPS 2024 Datasets and Benchmarks. https://arxiv.org/abs/2406.07217. Data: https://huggingface.co/datasets/RobinSta/SynthPAI (CC BY-NC-SA 4.0). Code: https://github.com/eth-sri/SynthPAI
+- Becker, B. & Kohavi, R. (1996). Adult [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20 (CC BY 4.0)
+- Yukhymenko, H., Staab, R., Vero, M., & Vechev, M. (2024). A Synthetic Dataset for Personal Attribute Inference. NeurIPS 2024 Datasets and Benchmarks. https://arxiv.org/abs/2406.07217. Data: https://huggingface.co/datasets/RobinSta/SynthPAI (CC BY-NC-SA 4.0)
