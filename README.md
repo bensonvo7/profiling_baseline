@@ -63,7 +63,7 @@ It beat guessing on everything, but mostly by small amounts. Age group was the b
 
 ### 3. Team data
 
-The same machine learning model did about the same as just guessing on our fake accounts (ex: age group was 40% for guessing and 40% for the model). That's part of why the project uses an LLM profiler instead.
+The same machine learning model did about the same as just guessing on our fake accounts, and on sex it actually did worse (53% guessing vs. 45% model). So a simple model like this isn't much of a threat on our data. The LLM profiler is the one that matters.
 
 I also ran Wilson's GPT-5.4 profiler on 5 accounts (4 fake people):
 - The grader scored it 4/15, but when I checked by hand it was 9/15. The grader only counts exact matches, so "late 30s" for someone who's 39 gets marked wrong. This needs to be fixed.
