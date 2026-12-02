@@ -1,3 +1,8 @@
-results/
 __pycache__/
 *.zip
+# SynthPAI data is downloaded separately (not ours to re-host)
+synthpai.jsonl
+synthpai/sp_data/
+synthpai/sp_results/
+synthpai/pf_data/
+synthpai/pf_results/

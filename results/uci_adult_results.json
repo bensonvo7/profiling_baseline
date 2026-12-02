@@ -1,0 +1,444 @@
+{
+  "rows": {
+    "train": 32561,
+    "test": 16281,
+    "total": 48842
+  },
+  "columns": 14,
+  "dtypes": {
+    "age": "int64",
+    "workclass": "object",
+    "fnlwgt": "int64",
+    "education": "object",
+    "education_num": "int64",
+    "marital_status": "object",
+    "occupation": "object",
+    "relationship": "object",
+    "race": "object",
+    "sex": "object",
+    "capital_gain": "int64",
+    "capital_loss": "int64",
+    "hours_per_week": "int64",
+    "native_country": "object",
+    "income": "object"
+  },
+  "missing": {
+    "workclass": 2799,
+    "occupation": 2809,
+    "native_country": 857
+  },
+  "rows_with_any_missing": 3620,
+  "duplicate_rows": 52,
+  "income_dist": {
+    "<=50K": 0.7607,
+    ">50K": 0.2393
+  },
+  "numeric_summary": {
+    "age": {
+      "count": 48842.0,
+      "mean": 38.64,
+      "std": 13.71,
+      "min": 17.0,
+      "25%": 28.0,
+      "50%": 37.0,
+      "75%": 48.0,
+      "max": 90.0
+    },
+    "fnlwgt": {
+      "count": 48842.0,
+      "mean": 189664.13,
+      "std": 105604.03,
+      "min": 12285.0,
+      "25%": 117550.5,
+      "50%": 178144.5,
+      "75%": 237642.0,
+      "max": 1490400.0
+    },
+    "education_num": {
+      "count": 48842.0,
+      "mean": 10.08,
+      "std": 2.57,
+      "min": 1.0,
+      "25%": 9.0,
+      "50%": 10.0,
+      "75%": 12.0,
+      "max": 16.0
+    },
+    "capital_gain": {
+      "count": 48842.0,
+      "mean": 1079.07,
+      "std": 7452.02,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 99999.0
+    },
+    "capital_loss": {
+      "count": 48842.0,
+      "mean": 87.5,
+      "std": 403.0,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 4356.0
+    },
+    "hours_per_week": {
+      "count": 48842.0,
+      "mean": 40.42,
+      "std": 12.39,
+      "min": 1.0,
+      "25%": 40.0,
+      "50%": 40.0,
+      "75%": 45.0,
+      "max": 99.0
+    }
+  },
+  "pct_zero": {
+    "capital_gain": 0.9174,
+    "capital_loss": 0.9533
+  },
+  "categorical_cardinality": {
+    "workclass": 8,
+    "education": 16,
+    "marital_status": 7,
+    "occupation": 14,
+    "relationship": 6,
+    "race": 5,
+    "sex": 2,
+    "native_country": 41
+  },
+  "top_values": {
+    "workclass": {
+      "Private": 0.7364,
+      "Self-emp-not-inc": 0.0839,
+      "Local-gov": 0.0681,
+      "State-gov": 0.043,
+      "Self-emp-inc": 0.0368
+    },
+    "education": {
+      "HS-grad": 0.3232,
+      "Some-college": 0.2227,
+      "Bachelors": 0.1643,
+      "Masters": 0.0544,
+      "Assoc-voc": 0.0422
+    },
+    "marital_status": {
+      "Married-civ-spouse": 0.4582,
+      "Never-married": 0.33,
+      "Divorced": 0.1358,
+      "Separated": 0.0313,
+      "Widowed": 0.0311
+    },
+    "occupation": {
+      "Prof-specialty": 0.1341,
+      "Craft-repair": 0.1328,
+      "Exec-managerial": 0.1322,
+      "Adm-clerical": 0.1219,
+      "Sales": 0.1196
+    },
+    "relationship": {
+      "Husband": 0.4037,
+      "Not-in-family": 0.2576,
+      "Own-child": 0.1552,
+      "Unmarried": 0.1049,
+      "Wife": 0.0477
+    },
+    "race": {
+      "White": 0.855,
+      "Black": 0.0959,
+      "Asian-Pac-Islander": 0.0311,
+      "Amer-Indian-Eskimo": 0.0096,
+      "Other": 0.0083
+    },
+    "sex": {
+      "Male": 0.6685,
+      "Female": 0.3315
+    },
+    "native_country": {
+      "United-States": 0.9135,
+      "Mexico": 0.0198,
+      "Philippines": 0.0061,
+      "Germany": 0.0043,
+      "Puerto-Rico": 0.0038
+    }
+  },
+  "education_num_redundant": true,
+  "top_attribute_dependencies_nmi": [
+    [
+      "marital_status",
+      "relationship",
+      0.526
+    ],
+    [
+      "relationship",
+      "sex",
+      0.279
+    ],
+    [
+      "workclass",
+      "occupation",
+      0.196
+    ],
+    [
+      "race",
+      "native_country",
+      0.158
+    ],
+    [
+      "marital_status",
+      "age_bin",
+      0.154
+    ],
+    [
+      "marital_status",
+      "income",
+      0.13
+    ],
+    [
+      "relationship",
+      "income",
+      0.126
+    ],
+    [
+      "marital_status",
+      "sex",
+      0.125
+    ],
+    [
+      "relationship",
+      "age_bin",
+      0.107
+    ],
+    [
+      "education",
+      "occupation",
+      0.1
+    ],
+    [
+      "occupation",
+      "sex",
+      0.08
+    ],
+    [
+      "age_bin",
+      "income",
+      0.064
+    ]
+  ],
+  "quasi_identifier_uniqueness": {
+    "age+sex+race": {
+      "pct_unique_k1": 0.0012,
+      "pct_k_lt_5": 0.0075,
+      "num_groups": 575
+    },
+    "age+sex+race+native_country": {
+      "pct_unique_k1": 0.0307,
+      "pct_k_lt_5": 0.0783,
+      "num_groups": 2926
+    },
+    "age+sex+race+marital+education": {
+      "pct_unique_k1": 0.0808,
+      "pct_k_lt_5": 0.2009,
+      "num_groups": 7976
+    },
+    "age+sex+race+marital+education+occupation": {
+      "pct_unique_k1": 0.2629,
+      "pct_k_lt_5": 0.5161,
+      "num_groups": 19777
+    }
+  },
+  "baseline": {
+    "income": {
+      "n": 48842,
+      "n_classes": 2,
+      "features": [
+        "age",
+        "workclass",
+        "education",
+        "marital_status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital_gain",
+        "capital_loss",
+        "hours_per_week",
+        "native_country"
+      ],
+      "majority_class": {
+        "accuracy": 0.7607,
+        "precision_macro": 0.3804,
+        "recall_macro": 0.5,
+        "f1_macro": 0.4321,
+        "mean_confidence": 1.0,
+        "ece": 0.2393,
+        "accuracy_when_conf_ge_0.9": 0.7607,
+        "pct_preds_conf_ge_0.9": 1.0
+      },
+      "logistic_regression": {
+        "accuracy": 0.8515,
+        "precision_macro": 0.8066,
+        "recall_macro": 0.7642,
+        "f1_macro": 0.7815,
+        "mean_confidence": 0.8571,
+        "ece": 0.0067,
+        "accuracy_when_conf_ge_0.9": 0.9724,
+        "pct_preds_conf_ge_0.9": 0.5438
+      },
+      "gradient_boosting": {
+        "accuracy": 0.8764,
+        "precision_macro": 0.8447,
+        "recall_macro": 0.8006,
+        "f1_macro": 0.8191,
+        "mean_confidence": 0.8742,
+        "ece": 0.008,
+        "accuracy_when_conf_ge_0.9": 0.9792,
+        "pct_preds_conf_ge_0.9": 0.6092
+      }
+    },
+    "marital_status": {
+      "n": 48842,
+      "n_classes": 7,
+      "features": [
+        "age",
+        "workclass",
+        "education",
+        "occupation",
+        "race",
+        "sex",
+        "capital_gain",
+        "capital_loss",
+        "hours_per_week",
+        "native_country",
+        "income"
+      ],
+      "majority_class": {
+        "accuracy": 0.4582,
+        "precision_macro": 0.0655,
+        "recall_macro": 0.1429,
+        "f1_macro": 0.0898,
+        "mean_confidence": 1.0,
+        "ece": 0.5418,
+        "accuracy_when_conf_ge_0.9": 0.4582,
+        "pct_preds_conf_ge_0.9": 1.0
+      },
+      "logistic_regression": {
+        "accuracy": 0.6966,
+        "precision_macro": 0.3975,
+        "recall_macro": 0.3327,
+        "f1_macro": 0.3409,
+        "mean_confidence": 0.6852,
+        "ece": 0.0196,
+        "accuracy_when_conf_ge_0.9": 0.9274,
+        "pct_preds_conf_ge_0.9": 0.1597
+      },
+      "gradient_boosting": {
+        "accuracy": 0.7111,
+        "precision_macro": 0.373,
+        "recall_macro": 0.3468,
+        "f1_macro": 0.3508,
+        "mean_confidence": 0.7141,
+        "ece": 0.0076,
+        "accuracy_when_conf_ge_0.9": 0.9561,
+        "pct_preds_conf_ge_0.9": 0.2628
+      }
+    },
+    "occupation": {
+      "n": 46033,
+      "n_classes": 14,
+      "features": [
+        "age",
+        "workclass",
+        "education",
+        "marital_status",
+        "relationship",
+        "race",
+        "sex",
+        "capital_gain",
+        "capital_loss",
+        "hours_per_week",
+        "native_country",
+        "income"
+      ],
+      "majority_class": {
+        "accuracy": 0.1341,
+        "precision_macro": 0.0096,
+        "recall_macro": 0.0714,
+        "f1_macro": 0.0169,
+        "mean_confidence": 1.0,
+        "ece": 0.8659,
+        "accuracy_when_conf_ge_0.9": 0.1341,
+        "pct_preds_conf_ge_0.9": 1.0
+      },
+      "logistic_regression": {
+        "accuracy": 0.3364,
+        "precision_macro": 0.2775,
+        "recall_macro": 0.237,
+        "f1_macro": 0.2229,
+        "mean_confidence": 0.3428,
+        "ece": 0.0087,
+        "accuracy_when_conf_ge_0.9": 0.82,
+        "pct_preds_conf_ge_0.9": 0.0036
+      },
+      "gradient_boosting": {
+        "accuracy": 0.3507,
+        "precision_macro": 0.2845,
+        "recall_macro": 0.258,
+        "f1_macro": 0.2523,
+        "mean_confidence": 0.3725,
+        "ece": 0.0233,
+        "accuracy_when_conf_ge_0.9": 0.4837,
+        "pct_preds_conf_ge_0.9": 0.0156
+      }
+    },
+    "sex": {
+      "n": 48842,
+      "n_classes": 2,
+      "features": [
+        "age",
+        "workclass",
+        "education",
+        "marital_status",
+        "occupation",
+        "race",
+        "capital_gain",
+        "capital_loss",
+        "hours_per_week",
+        "native_country",
+        "income"
+      ],
+      "majority_class": {
+        "accuracy": 0.6685,
+        "precision_macro": 0.3342,
+        "recall_macro": 0.5,
+        "f1_macro": 0.4006,
+        "mean_confidence": 1.0,
+        "ece": 0.3315,
+        "accuracy_when_conf_ge_0.9": 0.6685,
+        "pct_preds_conf_ge_0.9": 1.0
+      },
+      "logistic_regression": {
+        "accuracy": 0.7858,
+        "precision_macro": 0.759,
+        "recall_macro": 0.7516,
+        "f1_macro": 0.755,
+        "mean_confidence": 0.7952,
+        "ece": 0.0157,
+        "accuracy_when_conf_ge_0.9": 0.9653,
+        "pct_preds_conf_ge_0.9": 0.3127
+      },
+      "gradient_boosting": {
+        "accuracy": 0.7989,
+        "precision_macro": 0.773,
+        "recall_macro": 0.7746,
+        "f1_macro": 0.7738,
+        "mean_confidence": 0.7976,
+        "ece": 0.0107,
+        "accuracy_when_conf_ge_0.9": 0.9645,
+        "pct_preds_conf_ge_0.9": 0.3745
+      }
+    }
+  }
+}

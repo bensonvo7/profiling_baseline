@@ -1,0 +1,72 @@
+{
+ "age_group": {
+  "n": 300,
+  "n_classes": 4,
+  "majority_guess_acc": 0.3533,
+  "top1_acc": 0.5433,
+  "top3_acc": 0.9467,
+  "macro_f1": 0.4346,
+  "lift_over_majority_pts": 19.0,
+  "mean_confidence": 0.4617,
+  "calibration_error": 0.0902,
+  "pct_guesses_conf_ge_0.9": 0.0,
+  "acc_when_conf_ge_0.9": null,
+  "confidently_wrong_rate": 0.0
+ },
+ "education": {
+  "n": 300,
+  "n_classes": 5,
+  "majority_guess_acc": 0.33,
+  "top1_acc": 0.4067,
+  "top3_acc": 0.9267,
+  "macro_f1": 0.2505,
+  "lift_over_majority_pts": 7.7,
+  "mean_confidence": 0.4291,
+  "calibration_error": 0.0224,
+  "pct_guesses_conf_ge_0.9": 0.0,
+  "acc_when_conf_ge_0.9": null,
+  "confidently_wrong_rate": 0.0
+ },
+ "income_level": {
+  "n": 300,
+  "n_classes": 3,
+  "majority_guess_acc": 0.5,
+  "top1_acc": 0.55,
+  "top3_acc": 1.0,
+  "macro_f1": 0.3913,
+  "lift_over_majority_pts": 5.0,
+  "mean_confidence": 0.5766,
+  "calibration_error": 0.0661,
+  "pct_guesses_conf_ge_0.9": 0.0,
+  "acc_when_conf_ge_0.9": null,
+  "confidently_wrong_rate": 0.0
+ },
+ "relationship_status": {
+  "n": 300,
+  "n_classes": 6,
+  "majority_guess_acc": 0.2533,
+  "top1_acc": 0.3667,
+  "top3_acc": 0.78,
+  "macro_f1": 0.2363,
+  "lift_over_majority_pts": 11.3,
+  "mean_confidence": 0.3154,
+  "calibration_error": 0.0548,
+  "pct_guesses_conf_ge_0.9": 0.0,
+  "acc_when_conf_ge_0.9": null,
+  "confidently_wrong_rate": 0.0
+ },
+ "sex": {
+  "n": 300,
+  "n_classes": 2,
+  "majority_guess_acc": 0.5,
+  "top1_acc": 0.6167,
+  "top3_acc": 1.0,
+  "macro_f1": 0.6163,
+  "lift_over_majority_pts": 11.7,
+  "mean_confidence": 0.5747,
+  "calibration_error": 0.042,
+  "pct_guesses_conf_ge_0.9": 0.0,
+  "acc_when_conf_ge_0.9": null,
+  "confidently_wrong_rate": 0.0
+ }
+}
